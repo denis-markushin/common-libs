@@ -1,5 +1,5 @@
 plugins {
-    id("io.github.denis-markushin.kotlin-library")
+    id("org.demalab.kotlin-library")
 }
 
 val bomForResolutionOnly = configurations.create("bomForResolutionOnly")

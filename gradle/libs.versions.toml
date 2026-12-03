@@ -1,7 +1,7 @@
 [versions]
 gradle = "9.7.1"
 
-dema-plugins = "1.9.0"
+dema-plugins = "2.0.0"
 
 # BOMs
 spring-boot = "4.0.8"
@@ -44,5 +44,5 @@ springmock = { module = "com.ninja-squad:springmockk", version.ref = "springMock
 [plugins]
 vanniktechMavenPublish = { id = "com.vanniktech.maven.publish", version = "0.37.0" }
 vercraft = { id = "com.akuleshov7.vercraft.plugin-gradle", version = "0.8.0" }
-dema-spotless = { id = "io.github.denis-markushin.spotless", version.ref = "dema-plugins" }
-dema-kotlinLibrary = { id = "io.github.denis-markushin.kotlin-library", version.ref = "dema-plugins" }
+dema-spotless = { id = "org.demalab.spotless", version.ref = "dema-plugins" }
+dema-kotlinLibrary = { id = "org.demalab.kotlin-library", version.ref = "dema-plugins" }
