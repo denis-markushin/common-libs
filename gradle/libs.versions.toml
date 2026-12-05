@@ -1,7 +1,7 @@
 [versions]
 gradle = "9.7.1"
 
-dema-plugins = "2.0.0"
+dema-plugins = "3.0.0"
 
 # BOMs
 spring-boot = "4.0.8"
