@@ -50,7 +50,7 @@ class AbstractRepositoryUpsertIT {
         record.set(record.field("id") as org.jooq.Field<Any>, id)
         record.set(record.field("payload") as org.jooq.Field<Any>, payload)
         TimestampsSupport(clock, TimestampsProperties(createdAtColumn = "created_dt", updatedAtColumn = "last_edited_dt")).apply(record)
-        buildUpsert(dsl, table, record, setOf("created_dt", "created_by")).execute()
+        buildUpsert(dsl, table, record, setOf("created_dt", "created_by"), emptySet()).execute()
     }
 
     @Test
@@ -92,12 +92,12 @@ class AbstractRepositoryUpsertIT {
         val first = dsl.newRecord(table)
         first.set(first.field("id") as org.jooq.Field<Any>, id)
         first.set(first.field("payload") as org.jooq.Field<Any>, "a")
-        buildUpsert(dsl, table, first, emptySet()).execute()
+        buildUpsert(dsl, table, first, emptySet(), emptySet()).execute()
 
         val second = dsl.newRecord(table)
         second.set(second.field("id") as org.jooq.Field<Any>, id)
         second.set(second.field("payload") as org.jooq.Field<Any>, "b")
-        buildUpsert(dsl, table, second, emptySet()).execute()
+        buildUpsert(dsl, table, second, emptySet(), emptySet()).execute()
 
         val payload = dsl.fetchValue("select payload from task where id = {0}", id) as String
         assertThat(payload).isEqualTo("b")
