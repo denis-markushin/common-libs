@@ -8,7 +8,7 @@
 Object storage over one bucket, wired from configuration.
 
 ```kotlin
-implementation("org.demalab:minio-starter:7.1.0")
+implementation("org.demalab:minio-starter:7.2.0")
 ```
 
 ```yaml

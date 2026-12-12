@@ -35,7 +35,7 @@ authentication mechanisms.
 
 Add the dependency:
 ```kotlin
-implementation("org.demalab:security-starter:7.1.0")
+implementation("org.demalab:security-starter:7.2.0")
 ```
 The base chain works out of the box. The X-Roles filter is off until you opt in
 (see below).

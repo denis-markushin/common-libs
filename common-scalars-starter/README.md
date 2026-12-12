@@ -34,7 +34,7 @@ Add the dependency to your **Gradle (Kotlin DSL)** configuration:
 
 ```kotlin
 dependencies {
-    implementation("org.demalab:common-scalars-starter:7.1.0")
+    implementation("org.demalab:common-scalars-starter:7.2.0")
 }
 ```
 

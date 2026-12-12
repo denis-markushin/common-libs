@@ -16,7 +16,7 @@ dual-write inconsistency.
 
 1. Add the dependency:
    ```kotlin
-   implementation("org.demalab:outbox-starter:7.1.0")
+   implementation("org.demalab:outbox-starter:7.2.0")
    ```
 2. Configure the topic:
    ```yaml

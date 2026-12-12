@@ -37,7 +37,7 @@ Add the dependency:
 
 ```kotlin
 dependencies {
-  implementation("org.demalab:graphql-dgs-starter:7.1.0")
+  implementation("org.demalab:graphql-dgs-starter:7.2.0")
 }
 ```
 

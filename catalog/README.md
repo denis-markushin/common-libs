@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
     versionCatalogs {
         create("dema") {
-            from("org.demalab:catalog:7.1.0")
+            from("org.demalab:catalog:7.2.0")
         }
     }
 }

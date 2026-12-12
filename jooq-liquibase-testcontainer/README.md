@@ -20,7 +20,7 @@ generator.
 2. Add the library to the generator classpath:
    ```kotlin
    dependencies {
-       jooqCodegen("org.demalab:jooq-liquibase-testcontainer:7.1.0")
+       jooqCodegen("org.demalab:jooq-liquibase-testcontainer:7.2.0")
    }
    ```
 3. Point the generator at the URL and at jOOQ's plain PostgreSQL database:

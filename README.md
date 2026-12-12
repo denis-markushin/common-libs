@@ -44,10 +44,10 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("org.demalab:bom:7.1.0"))
-    implementation("org.demalab:service-core:7.1.0")
-    implementation("org.demalab:jooq-starter:7.1.0")
-    testImplementation("org.demalab:test-common:7.1.0")
+    implementation(platform("org.demalab:bom:7.2.0"))
+    implementation("org.demalab:service-core:7.2.0")
+    implementation("org.demalab:jooq-starter:7.2.0")
+    testImplementation("org.demalab:test-common:7.2.0")
 }
 ```
 
