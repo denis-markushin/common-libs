@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref }}
+  group: release
   cancel-in-progress: false
 
 jobs:
@@ -78,4 +78,30 @@ jobs:
       - name: Make release
         env:
           RELEASE_TYPE: ${{ inputs.releaseType }}
-        run: ./gradlew makeRelease -PreleaseType="$RELEASE_TYPE"
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ "$RELEASE_TYPE" == PATCH ]]; then
+            tag=$(./gradlew -q :properties |
+              awk '$1 == "version:" && $2 ~ /^[0-9]+\.[0-9]+\.[0-9]+$/ { tag = "v" $2 } END { if (!tag) exit 1; print tag }')
+            git tag -a "$tag" -m "Release ${tag#v}"
+            git push origin "refs/tags/$tag"
+          else
+            ./gradlew makeRelease -PreleaseType="$RELEASE_TYPE"
+          fi
+
+      - name: Update README examples
+        shell: bash
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git fetch origin --tags
+          tag=$(git for-each-ref --sort=-version:refname --format="%(refname:strip=2)" refs/tags |
+            awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/ && !found++ { print } END { if (!found) exit 1 }')
+          git switch --detach "origin/$DEFAULT_BRANCH"
+          git ls-files -z -- README.md '*/README.md' | xargs -0 sed -Ei "s/(\"org\.demalab:[[:alnum:]-]+:)[0-9]+\.[0-9]+\.[0-9]+(\")/\1${tag#v}\2/g"
+          git diff --quiet && exit 0
+          git add -- README.md '*/README.md'
+          git commit -m "docs: update examples to ${tag#v}"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"

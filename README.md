@@ -1,16 +1,16 @@
 # Common Libs
 
-[![Build](https://github.com/denis-markushin/common-libs/actions/workflows/gradle-ci.yml/badge.svg)](https://github.com/denis-markushin/common-libs/actions/workflows/gradle-ci.yml)
-[![Maven Central](https://img.shields.io/maven-central/v/org.demalab/bom)](https://central.sonatype.com/artifact/org.demalab/bom)
-[![License](https://img.shields.io/github/license/denis-markushin/common-libs)](LICENSE)
-[![JDK](https://img.shields.io/badge/JDK-25%2B-blue)](#requirements)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-brightgreen)](#requirements)
-
 - [Modules](#modules)
 - [Quick start](#quick-start)
 - [Requirements](#requirements)
 - [Cutting a release](#cutting-a-release)
 - [License](#license)
+
+[![Build](https://github.com/denis-markushin/common-libs/actions/workflows/gradle-ci.yml/badge.svg)](https://github.com/denis-markushin/common-libs/actions/workflows/gradle-ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/org.demalab/bom)](https://central.sonatype.com/artifact/org.demalab/bom)
+[![License](https://img.shields.io/github/license/denis-markushin/common-libs)](LICENSE)
+[![JDK](https://img.shields.io/badge/JDK-25%2B-blue)](#requirements)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-brightgreen)](#requirements)
 
 Spring Boot starters and Kotlin libraries shared across microservices, published to
 [Maven Central](https://central.sonatype.com/artifact/org.demalab/bom) under the
@@ -44,10 +44,10 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("org.demalab:bom:7.0.0"))
-    implementation("org.demalab:service-core:7.0.0")
-    implementation("org.demalab:jooq-starter:7.0.0")
-    testImplementation("org.demalab:test-common:7.0.0")
+    implementation(platform("org.demalab:bom:7.1.0"))
+    implementation("org.demalab:service-core:7.1.0")
+    implementation("org.demalab:jooq-starter:7.1.0")
+    testImplementation("org.demalab:test-common:7.1.0")
 }
 ```
 
@@ -67,8 +67,12 @@ Releases are cut from the GitHub **Actions** tab with the manual **Release** wor
 - **MAJOR** / **MINOR** — run from the `main` branch.
 - **PATCH** — run from a `release/*` branch.
 
-The workflow runs the vercraft `makeRelease` task, which creates the release branch and tag and pushes them. The tag push
-triggers `publish.yml`, which signs the modules and publishes them to Maven Central.
+Vercraft's `makeRelease` creates and pushes the release branch and tag for MAJOR and MINOR. For PATCH,
+the workflow tags the selected release branch with the project version calculated by Vercraft. The tag push triggers
+`publish.yml`, which signs the modules and publishes them to Maven Central.
+
+The Release workflow then updates the README examples on `main` to the latest stable version from
+this repository's release tags.
 
 ## License
 

@@ -1,5 +1,10 @@
 # Version catalog
 
+- [Use](#use)
+- [Two catalogs, not one](#two-catalogs-not-one)
+- [What is not in it](#what-is-not-in-it)
+- [Maintenance](#maintenance)
+
 Every library published from this repository, aliased at the version of the
 release the catalog itself belongs to. Name one version, get a set that was
 built and tested together.
@@ -14,7 +19,7 @@ dependencyResolutionManagement {
     }
     versionCatalogs {
         create("dema") {
-            from("org.demalab:catalog:7.0.0")
+            from("org.demalab:catalog:7.1.0")
         }
     }
 }

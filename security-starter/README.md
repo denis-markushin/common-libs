@@ -1,5 +1,11 @@
 # Security starter
 
+- [What you get](#what-you-get)
+- [Usage](#usage)
+- [Extending the chain](#extending-the-chain)
+- [Configuration reference](#configuration-reference)
+- [Current user](#current-user)
+
 Spring Security auto-configuration shared across services. It owns a single
 `SecurityFilterChain` with sensible defaults (CSRF disabled, stateless sessions,
 Swagger / GraphQL / internal endpoints and the actuator health and Prometheus
@@ -29,7 +35,7 @@ authentication mechanisms.
 
 Add the dependency:
 ```kotlin
-implementation("org.demalab:security-starter:x.x.x")
+implementation("org.demalab:security-starter:7.1.0")
 ```
 The base chain works out of the box. The X-Roles filter is off until you opt in
 (see below).

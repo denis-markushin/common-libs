@@ -34,11 +34,9 @@ Add the dependency to your **Gradle (Kotlin DSL)** configuration:
 
 ```kotlin
 dependencies {
-    implementation("org.demalab:common-scalars-starter:<latest-version>")
+    implementation("org.demalab:common-scalars-starter:7.1.0")
 }
 ```
-
-> 💡 Replace `<latest-version>` with the newest version available on [Maven Central](https://search.maven.org/).
 
 ---
 
