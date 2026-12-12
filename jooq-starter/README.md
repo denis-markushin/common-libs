@@ -23,7 +23,7 @@ Spring Boot starter for jOOQ. Provides:
 ### Add dependency
 
 ```kotlin
-implementation("org.demalab:jooq-starter:x.x.x")
+implementation("org.demalab:jooq-starter:7.1.0")
 ```
 
 The timestamps listener is enabled by default. Disable or reconfigure via properties:
